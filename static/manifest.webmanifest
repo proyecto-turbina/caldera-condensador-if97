@@ -1,0 +1,14 @@
+{
+  "name": "Caldera y condensador - UNMSM",
+  "short_name": "Caldera UNMSM",
+  "description": "Dimensionamiento de caldera y condensador con ciclo Rankine e IAPWS-IF97",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#12406a",
+  "icons": [
+    {"src": "/static/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "/static/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

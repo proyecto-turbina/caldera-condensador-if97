@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#12406a">
+  <meta name="description" content="Dimensionamiento termodinámico de caldera y condensador, usando IAPWS-IF97">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/static/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/static/icons/icon-192.png">
+  <link rel="stylesheet" href="/static/style.css?v=2">
+  <title>Caldera y condensador | UNMSM</title>
+</head>
+<body>
+  <div class="wrapper">
+    <header class="hero">
+      <div><span class="pill">UNMSM · TURBINAS A VAPOR Y GAS</span>
+        <h1>Dimensionamiento de caldera y condensador</h1>
+        <p>Simulador del ciclo Rankine simple con propiedades del vapor IAPWS-IF97.</p>
+      </div>
+      <div class="hero-mark">TEMA <strong>02</strong></div>
+    </header>
+
+    <main>
+      <div class="layout">
+        <section class="panel" aria-labelledby="titulo-entradas">
+          <div class="section-head"><h2 id="titulo-entradas">Datos de entrada</h2><span>Modificables</span></div>
+          <form id="form" class="field-grid">
+            <label class="full">Potencia neta del ciclo <small>MW</small><input name="potencia_mw" type="number" step="any" min="0.001" max="5000" value="100" required></label>
+            <label>Presión de caldera <small>MPa</small><input name="presion_caldera_mpa" type="number" step="any" min="0.001" max="20" value="10" required></label>
+            <label>Temperatura de vapor <small>°C</small><input name="temperatura_vapor_c" type="number" step="any" min="100" max="600" value="480" required></label>
+            <label>Presión condensador <small>kPa</small><input name="presion_condensador_kpa" type="number" step="any" min="2" max="100" value="10" required></label>
+            <label>Eficiencia de turbina <small>%</small><input name="eficiencia_turbina_pct" type="number" step="any" min="0.1" max="100" value="85" required></label>
+            <label>Eficiencia de bomba <small>%</small><input name="eficiencia_bomba_pct" type="number" step="any" min="0.1" max="100" value="80" required></label>
+            <label>Agua: entrada <small>°C</small><input name="temperatura_agua_entrada_c" type="number" step="any" min="0" max="80" value="20" required></label>
+            <label>Agua: salida <small>°C</small><input name="temperatura_agua_salida_c" type="number" step="any" min="0" max="90" value="30" required></label>
+            <button type="submit" id="btn-calcular" class="primary full">Calcular dimensionamiento</button>
+          </form>
+          <p id="error" class="error" role="alert" hidden></p>
+          <p class="tip">Modelo: Rankine simple, en régimen estacionario. Potencia neta del ciclo (sin pérdidas eléctricas).</p>
+        </section>
+        <section class="panel" aria-labelledby="titulo-resultados">
+          <div class="section-head"><h2 id="titulo-resultados">Resultados principales</h2><span id="estado-resultado">Sin calcular</span></div>
+          <div class="metrics" id="metricas">
+            <div class="metric"><small>Flujo de vapor</small><strong>—</strong><span>kg/s</span></div>
+            <div class="metric"><small>Calor en caldera</small><strong>—</strong><span>MW</span></div>
+            <div class="metric"><small>Calor rechazado</small><strong>—</strong><span>MW</span></div>
+            <div class="metric"><small>Flujo agua enfriamiento</small><strong>—</strong><span>kg/s</span></div>
+          </div>
+          <div class="secondary-results" id="complementarios"></div>
+        </section>
+      </div>
+      <section class="panel graph-panel">
+        <div class="section-head"><h2>Estados termodinámicos</h2><span>IAPWS-IF97</span></div>
+        <div class="table-wrap"><table id="tabla-estados"><thead><tr><th>Estado</th><th>P (MPa)</th><th>T (°C)</th><th>h (kJ/kg)</th><th>s (kJ/kg·K)</th><th>x</th></tr></thead><tbody></tbody></table></div>
+        <h3>Diagrama T–s del ciclo Rankine con campana de saturación</h3>
+        <div id="grafico-ts" class="graph graph-ts"></div>
+        <p class="note">Las propiedades y la campana de saturación se calculan mediante IAPWS-IF97. Los procesos de caldera y condensador se trazan a presión constante; las trayectorias de bomba y turbina son aproximaciones calculadas suponiendo eficiencia isentrópica acumulada constante para cada presión intermedia. No representan mediciones experimentales.</p>
+      </section>
+      <section class="panel graph-panel">
+        <div class="section-head"><h2>Análisis de sensibilidad</h2><span>Dos parámetros</span></div>
+        <div class="chart-grid">
+          <div><h3>Flujo de vapor vs. eficiencia de turbina</h3><div id="grafico-eta" class="graph"></div></div>
+          <div><h3>Flujo de agua vs. presión de condensador</h3><div id="grafico-presion" class="graph"></div></div>
+        </div>
+        <p class="note">Se modifica una variable a la vez, manteniendo constantes las restantes. Los casos físicamente inviables se omiten.</p>
+      </section>
+      <footer>Proyecto académico · Propiedades termodinámicas: IAPWS-IF97 · Resultados sujetos a validación bibliográfica.</footer>
+    </main>
+  </div>
+  <script src="/static/app.js?v=2" defer></script>
+</body>
+</html>
