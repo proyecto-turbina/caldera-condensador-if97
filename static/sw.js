@@ -1,18 +1,18 @@
-// Los cálculos se ejecutan en Python: se necesita Internet para /api/calcular.
-// El worker solo guarda en caché la interfaz y los iconos de la PWA.
-const CACHE = "caldera-if97-v2";
+// Solo se guardan recursos de interfaz. Los cálculos necesitan Internet (FastAPI + IAPWS-IF97).
+const CACHE = "caldera-if97-visual-v4";
 const ARCHIVOS = [
-  "/", "/manifest.webmanifest", "/static/app.js", "/static/style.css",
-  "/static/icons/icon-192.png", "/static/icons/icon-512.png"
+  "/", "/manifest.webmanifest", "/static/app.js?v=4", "/static/style.css?v=4",
+  "/static/img/escudo-unmsm.png", "/static/img/emblema-imf.png",
+  "/static/icons/icon-192.png", "/static/icons/icon-512.png", "/static/icons/icon-maskable-512.png"
 ];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ARCHIVOS)));
   self.skipWaiting();
 });
 self.addEventListener("activate", event => {
-  event.waitUntil(
-    caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
-  );
+  event.waitUntil(caches.keys().then(keys => Promise.all(
+    keys.filter(k => k !== CACHE).map(k => caches.delete(k))
+  )));
   self.clients.claim();
 });
 self.addEventListener("fetch", event => {

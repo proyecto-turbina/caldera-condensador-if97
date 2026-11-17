@@ -18,7 +18,8 @@ function dibujarSerie(contenedor, puntos, tituloX, tituloY, cierre = false, etiq
   if (!puntos || puntos.length < 2) {
     nodo.textContent = "Datos insuficientes para el gráfico."; return;
   }
-  const W=540,H=300, l=62,r=25,t=18,b=54;
+  // Margen izquierdo ampliado: evita que las cifras del eje Y se superpongan con su título.
+  const W=540,H=300, l=96,r=25,t=18,b=54;
   const xs=puntos.map(p=>p.x),ys=puntos.map(p=>p.y);
   let xmin=Math.min(...xs),xmax=Math.max(...xs),ymin=Math.min(...ys),ymax=Math.max(...ys);
   const dx=Math.max((xmax-xmin)*.08,.0001), dy=Math.max((ymax-ymin)*.12,.0001);
@@ -177,7 +178,7 @@ function render(datos){
   }
   dibujarTS(datos.curvas_ts,datos.estados);
   dibujarSerie("#grafico-eta",datos.sensibilidad.eta_t_vs_flujo_vapor,"Eficiencia turbina (%)","Flujo vapor (kg/s)");
-  dibujarSerie("#grafico-presion",datos.sensibilidad.pcond_vs_flujo_agua,"Presión condensador (kPa)","Flujo agua (kg/s)");
+  dibujarSerie("#grafico-presion",datos.sensibilidad.pcond_vs_flujo_agua,"Presión condensador (kPa)","Flujo de agua (kg/s)");
   $("#estado-resultado").textContent="Cálculo terminado";
 }
 

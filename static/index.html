@@ -3,28 +3,53 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#12406a">
-  <meta name="description" content="Dimensionamiento termodinámico de caldera y condensador, usando IAPWS-IF97">
+  <meta name="theme-color" content="#08244b">
+  <meta name="description" content="Simulador del ciclo Rankine para dimensionamiento térmico de caldera y condensador - UNMSM, IAPWS-IF97">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="icon" href="/static/icons/icon-192.png">
-  <link rel="apple-touch-icon" href="/static/icons/icon-192.png">
-  <link rel="stylesheet" href="/static/style.css?v=2">
-  <title>Caldera y condensador | UNMSM</title>
+  <link rel="icon" href="/static/icons/icon-192.png?v=3">
+  <link rel="apple-touch-icon" href="/static/icons/icon-192.png?v=3">
+  <link rel="stylesheet" href="/static/style.css?v=4">
+  <title>Caldera y condensador | UNMSM · FCF</title>
 </head>
 <body>
-  <div class="wrapper">
-    <header class="hero">
-      <div><span class="pill">UNMSM · TURBINAS A VAPOR Y GAS</span>
-        <h1>Dimensionamiento de caldera y condensador</h1>
-        <p>Simulador del ciclo Rankine simple con propiedades del vapor IAPWS-IF97.</p>
+  <div class="wrapper" id="inicio">
+    <header class="institution-bar" aria-label="Identidad institucional">
+      <div class="institution-university">
+        <img src="/static/img/escudo-unmsm.png" class="university-crest" alt="Escudo de la UNMSM" width="62" height="72">
+        <div class="university-name">
+          <strong>UNMSM</strong>
+          <span>Universidad Nacional Mayor<br>de San Marcos</span>
+        </div>
       </div>
-      <div class="hero-mark">TEMA <strong>02</strong></div>
+      <div class="institution-school">
+        <strong>Facultad de Ciencias Físicas <span>· FCF</span></strong>
+        <span>Escuela Profesional de Ingeniería Mecánica de Fluidos</span>
+        <em>Turbina de Gas y Vapor</em>
+      </div>
+      <img src="/static/img/emblema-imf.png" class="school-crest" alt="Emblema de Ingeniería Mecánica de Fluidos" width="70" height="75">
     </header>
 
+    <section class="hero" aria-labelledby="titulo-principal">
+      <div class="hero-copy">
+        <span class="eyebrow">UNMSM / FCF <span class="dot">·</span> PROYECTO ACADÉMICO <span class="dot">·</span> TEMA 02</span>
+        <h1 id="titulo-principal">Dimensionamiento de <span>caldera y condensador</span></h1>
+        <p>Simulación termodinámica del ciclo Rankine mediante <strong>IAPWS-IF97</strong></p>
+        <div class="hero-tags"><span><span aria-hidden="true">●</span> Modelo Rankine simple</span><span><span aria-hidden="true">●</span> Resultados en tiempo real</span></div>
+      </div>
+    </section>
+
+    <nav class="quick-nav" aria-label="Navegación por secciones">
+      <a href="#calculo"><span aria-hidden="true">▦</span> <span>Cálculo</span></a>
+      <a href="#diagrama"><span aria-hidden="true">⌁</span> <span>Diagrama T–s</span></a>
+      <a href="#sensibilidad"><span aria-hidden="true">▥</span> <span>Sensibilidad</span></a>
+      <a href="#estados"><span aria-hidden="true">≡</span> <span>Estados</span></a>
+      <a href="#acerca"><span aria-hidden="true">ⓘ</span> <span>Acerca de</span></a>
+    </nav>
+
     <main>
-      <div class="layout">
-        <section class="panel" aria-labelledby="titulo-entradas">
-          <div class="section-head"><h2 id="titulo-entradas">Datos de entrada</h2><span>Modificables</span></div>
+      <div class="layout" id="calculo">
+        <section class="panel calc-panel" aria-labelledby="titulo-entradas">
+          <div class="section-head"><h2 id="titulo-entradas"><span class="head-icon" aria-hidden="true">⚙</span> Parámetros del ciclo Rankine</h2><span>Modificables</span></div>
           <form id="form" class="field-grid">
             <label class="full">Potencia neta del ciclo <small>MW</small><input name="potencia_mw" type="number" step="any" min="0.001" max="5000" value="100" required></label>
             <label>Presión de caldera <small>MPa</small><input name="presion_caldera_mpa" type="number" step="any" min="0.001" max="20" value="10" required></label>
@@ -34,40 +59,51 @@
             <label>Eficiencia de bomba <small>%</small><input name="eficiencia_bomba_pct" type="number" step="any" min="0.1" max="100" value="80" required></label>
             <label>Agua: entrada <small>°C</small><input name="temperatura_agua_entrada_c" type="number" step="any" min="0" max="80" value="20" required></label>
             <label>Agua: salida <small>°C</small><input name="temperatura_agua_salida_c" type="number" step="any" min="0" max="90" value="30" required></label>
-            <button type="submit" id="btn-calcular" class="primary full">Calcular dimensionamiento</button>
+            <button type="submit" id="btn-calcular" class="primary full"><span aria-hidden="true">▦</span> Calcular dimensionamiento</button>
           </form>
           <p id="error" class="error" role="alert" hidden></p>
-          <p class="tip">Modelo: Rankine simple, en régimen estacionario. Potencia neta del ciclo (sin pérdidas eléctricas).</p>
+          <p class="tip">Modelo: ciclo Rankine simple, en régimen estacionario. Potencia neta del ciclo sin pérdidas eléctricas.</p>
         </section>
-        <section class="panel" aria-labelledby="titulo-resultados">
-          <div class="section-head"><h2 id="titulo-resultados">Resultados principales</h2><span id="estado-resultado">Sin calcular</span></div>
-          <div class="metrics" id="metricas">
+
+        <section class="panel result-panel" aria-labelledby="titulo-resultados">
+          <div class="section-head"><h2 id="titulo-resultados"><span class="head-icon" aria-hidden="true">▥</span> Resultados termodinámicos</h2><span id="estado-resultado">Sin calcular</span></div>
+          <div class="metrics" id="metricas" aria-live="polite">
             <div class="metric"><small>Flujo de vapor</small><strong>—</strong><span>kg/s</span></div>
             <div class="metric"><small>Calor en caldera</small><strong>—</strong><span>MW</span></div>
             <div class="metric"><small>Calor rechazado</small><strong>—</strong><span>MW</span></div>
             <div class="metric"><small>Flujo agua enfriamiento</small><strong>—</strong><span>kg/s</span></div>
           </div>
           <div class="secondary-results" id="complementarios"></div>
+          <div class="result-decoration" aria-hidden="true"><span class="decoration-wave">∿</span><strong>IAPWS-IF97</strong><span>Cálculo termodinámico</span></div>
         </section>
       </div>
-      <section class="panel graph-panel">
-        <div class="section-head"><h2>Estados termodinámicos</h2><span>IAPWS-IF97</span></div>
+
+      <section class="panel graph-panel" id="estados" aria-labelledby="titulo-estados">
+        <div class="section-head"><h2 id="titulo-estados"><span class="head-icon" aria-hidden="true">≡</span> Estados termodinámicos</h2><span>IAPWS-IF97</span></div>
         <div class="table-wrap"><table id="tabla-estados"><thead><tr><th>Estado</th><th>P (MPa)</th><th>T (°C)</th><th>h (kJ/kg)</th><th>s (kJ/kg·K)</th><th>x</th></tr></thead><tbody></tbody></table></div>
-        <h3>Diagrama T–s del ciclo Rankine con campana de saturación</h3>
+        <div id="diagrama" class="chart-heading"><h3>Diagrama T–s del ciclo Rankine</h3><span>Campana de saturación</span></div>
         <div id="grafico-ts" class="graph graph-ts"></div>
         <p class="note">Las propiedades y la campana de saturación se calculan mediante IAPWS-IF97. Los procesos de caldera y condensador se trazan a presión constante; las trayectorias de bomba y turbina son aproximaciones calculadas suponiendo eficiencia isentrópica acumulada constante para cada presión intermedia. No representan mediciones experimentales.</p>
       </section>
-      <section class="panel graph-panel">
-        <div class="section-head"><h2>Análisis de sensibilidad</h2><span>Dos parámetros</span></div>
+
+      <section class="panel graph-panel" id="sensibilidad" aria-labelledby="titulo-sensibilidad">
+        <div class="section-head"><h2 id="titulo-sensibilidad"><span class="head-icon" aria-hidden="true">▥</span> Análisis de sensibilidad</h2><span>Dos parámetros</span></div>
         <div class="chart-grid">
           <div><h3>Flujo de vapor vs. eficiencia de turbina</h3><div id="grafico-eta" class="graph"></div></div>
           <div><h3>Flujo de agua vs. presión de condensador</h3><div id="grafico-presion" class="graph"></div></div>
         </div>
         <p class="note">Se modifica una variable a la vez, manteniendo constantes las restantes. Los casos físicamente inviables se omiten.</p>
       </section>
-      <footer>Proyecto académico · Propiedades termodinámicas: IAPWS-IF97 · Resultados sujetos a validación bibliográfica.</footer>
+
+      <section class="about" id="acerca" aria-label="Acerca del proyecto">
+        <div><strong>Proyecto académico · UNMSM / FCF</strong>
+          <p>Escuela Profesional de Ingeniería Mecánica de Fluidos · Curso: Turbina de Gas y Vapor · Tema 02.</p>
+          <p>Dimensionamiento térmico preliminar basado en un ciclo Rankine simple. Los resultados están sujetos a validación bibliográfica.</p>
+        </div>
+      </section>
     </main>
+    <footer>UNMSM · Facultad de Ciencias Físicas · Simulador académico IAPWS-IF97</footer>
   </div>
-  <script src="/static/app.js?v=2" defer></script>
+  <script src="/static/app.js?v=4" defer></script>
 </body>
 </html>
