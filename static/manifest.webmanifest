@@ -1,14 +1,30 @@
 {
-  "name": "Caldera y condensador - UNMSM",
+  "name": "Dimensionamiento de caldera y condensador - UNMSM",
   "short_name": "Caldera UNMSM",
-  "description": "Dimensionamiento de caldera y condensador con ciclo Rankine e IAPWS-IF97",
+  "description": "Simulación termodinámica del ciclo Rankine para caldera y condensador con IAPWS-IF97. Curso: Turbina de Gas y Vapor. UNMSM / FCF.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#f5f7fb",
-  "theme_color": "#12406a",
+  "background_color": "#eff4fb",
+  "theme_color": "#08244b",
   "icons": [
-    {"src": "/static/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
-    {"src": "/static/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+    {
+      "src": "/static/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
