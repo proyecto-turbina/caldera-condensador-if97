@@ -9,6 +9,7 @@
   <link rel="icon" href="/static/icons/icon-192.png?v=3">
   <link rel="apple-touch-icon" href="/static/icons/icon-192.png?v=3">
   <link rel="stylesheet" href="/static/style.css?v=4">
+  <link rel="stylesheet" href="/static/extras-v5.css?v=5.4">
   <title>Caldera y condensador | UNMSM · FCF</title>
 </head>
 <body>
@@ -74,6 +75,10 @@
             <div class="metric"><small>Flujo agua enfriamiento</small><strong>—</strong><span>kg/s</span></div>
           </div>
           <div class="secondary-results" id="complementarios"></div>
+          <div class="report-actions">
+            <button type="button" id="btn-informe" class="primary" disabled>Imprimir / guardar PDF</button>
+            <small id="estado-informe" aria-live="polite">Calcula el ciclo para generar el informe.</small>
+          </div>
           <div class="result-decoration" aria-hidden="true"><span class="decoration-wave">∿</span><strong>IAPWS-IF97</strong><span>Cálculo termodinámico</span></div>
         </section>
       </div>
@@ -104,6 +109,16 @@
     </main>
     <footer>UNMSM · Facultad de Ciencias Físicas · Simulador académico IAPWS-IF97</footer>
   </div>
-  <script src="/static/app.js?v=4" defer></script>
+  <dialog id="bienvenida" aria-labelledby="bienvenida-titulo">
+    <div class="welcome-emblem" aria-hidden="true">∿</div>
+    <p class="welcome-institution">UNMSM · FCF · Ingeniería Mecánica de Fluidos</p>
+    <h2 id="bienvenida-titulo">Bienvenido al simulador Rankine</h2>
+    <p>Dimensiona térmicamente la caldera y el condensador, analiza los estados del ciclo y exporta tus resultados.</p>
+    <p class="welcome-meta">Turbina de Gas y Vapor · IAPWS-IF97</p>
+    <button type="button" id="btn-iniciar" class="primary" autofocus>Iniciar simulación</button>
+  </dialog>
+  <article id="informe-impreso" aria-label="Informe de resultados" hidden></article>
+  <script src="/static/extras-v5.js?v=5.4" defer></script>
+  <script src="/static/app.js?v=5" defer></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 // Solo se guardan recursos de interfaz. Los cálculos necesitan Internet (FastAPI + IAPWS-IF97).
-const CACHE = "caldera-if97-visual-v4";
+const CACHE = "caldera-if97-visual-v5.4";
 const ARCHIVOS = [
-  "/", "/manifest.webmanifest", "/static/app.js?v=4", "/static/style.css?v=4",
+  "/", "/manifest.webmanifest", "/static/app.js?v=5", "/static/extras-v5.js?v=5.2", "/static/extras-v5.css?v=5.2", "/static/style.css?v=4",
   "/static/img/escudo-unmsm.png", "/static/img/emblema-imf.png",
   "/static/icons/icon-192.png", "/static/icons/icon-512.png", "/static/icons/icon-maskable-512.png"
 ];

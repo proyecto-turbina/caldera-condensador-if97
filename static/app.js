@@ -184,6 +184,7 @@ function render(datos){
 
 async function calcular(event){
   if(event) event.preventDefault();
+  window.rankineInforme.invalidar("Calculando resultados…");
   const boton=$("#btn-calcular");
   $("#error").hidden=true; boton.disabled=true; boton.textContent="Calculando…";
   const payload={};
@@ -197,10 +198,12 @@ async function calcular(event){
       throw Error(mensaje || "El servidor rechazó los datos.");
     }
     render(datos);
+    window.rankineInforme.guardar(datos, payload);
   }catch(err){
     $("#error").textContent="No se pudo calcular: "+err.message+" Comprueba los datos y la conexión a Internet.";
     $("#error").hidden=false;
     $("#estado-resultado").textContent="Error";
+    window.rankineInforme.invalidar("Corrige los datos y vuelve a calcular.");
   }finally{boton.disabled=false;boton.textContent="Calcular dimensionamiento"}
 }
 form.addEventListener("submit",calcular);
